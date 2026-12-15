@@ -81,7 +81,7 @@ class MainActivity : ComponentActivity() {
   Text("Select up to four subjects. Use of English is compulsory for a full UTME mock.",Modifier.padding(16.dp),color=Color.DarkGray)
   LazyColumn(Modifier.weight(1f).padding(horizontal=12.dp)) { items(subjects) { s ->
    val yes=s in chosen
-   Row(Modifier.fillMaxWidth().clickable { update(if(yes)chosen-s else if(chosen.size<4)chosen+s else chosen).padding(8.dp),verticalAlignment=Alignment.CenterVertically) {
+   Row(Modifier.fillMaxWidth().clickable { update(if(yes) chosen-s else if(chosen.size<4) chosen+s else chosen) }.padding(8.dp),verticalAlignment=Alignment.CenterVertically) {
     Checkbox(yes,{update(if(it&&chosen.size<4)chosen+s else chosen-s)}); Text(s)
    }; Divider()
   } }
